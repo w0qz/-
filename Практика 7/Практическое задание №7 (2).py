@@ -1,7 +1,5 @@
 import random
-
 status = input("Введите код статуса заказа (pending, processing, shipped, delivered, cancelled): ").strip().lower()
-
 match status:
     case "pending":
         name = "В ожидании ⏳"
@@ -30,7 +28,6 @@ match status:
         rec = "Если это ошибка, обратитесь в поддержку"
     case _:
         name = ""
-
 if status in ("processing", "shipped", "delivered"):
     match days:
         case 1:
@@ -39,7 +36,6 @@ if status in ("processing", "shipped", "delivered"):
             time = f"{days} дня"
         case _:
             time = f"{days} дней"
-
 match name:
     case "":
         print()

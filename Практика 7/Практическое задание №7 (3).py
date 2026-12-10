@@ -3,7 +3,6 @@ PRICE_TEA = 80
 PRICE_JUICE = 100
 PRICE_WATER = 50
 PRICE_LEMONADE = 90
-
 print("☕ МЕНЮ КАФЕ ☕")
 print(f"1. Кофе ☕ - {PRICE_COFFEE} руб")
 print(f"2. Чай 🍵 - {PRICE_TEA} руб")
@@ -11,9 +10,7 @@ print(f"3. Сок 🧃 - {PRICE_JUICE} руб")
 print(f"4. Вода 💧 - {PRICE_WATER} руб")
 print(f"5. Лимонад 🥤 - {PRICE_LEMONADE} руб")
 print()
-
 drink = input("Введите номер напитка (1-5) или его название: ").strip().lower()
-
 match drink:
     case "1" | "кофе":
         name = "Кофе ☕"
@@ -32,7 +29,6 @@ match drink:
         price = PRICE_LEMONADE
     case _:
         name = ""
-
 match name:
     case "":
         print()
@@ -44,7 +40,6 @@ match name:
         else:
             count = 0
         code = input("Введите код скидки (если нет, нажмите Enter): ").strip().upper()
-
         match code:
             case "":
                 discount = 0
@@ -52,7 +47,6 @@ match name:
                 discount = 20
             case _:
                 discount = 0
-
         match count:
             case 0:
                 print()
@@ -64,11 +58,9 @@ match name:
                     word = "порции"
                 else:
                     word = "порций"
-
                 total = price * count
                 discount_sum = total * discount // 100
                 final = total - discount_sum
-
                 print()
                 print("╔" + "═" * 39 + "╗")
                 print("║" + "🧾 КВИТАНЦИЯ КАФЕ 🧾".center(35) + "║")
